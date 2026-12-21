@@ -1,0 +1,65 @@
+﻿/*@!Encoding:65001*/
+variables
+{
+  message Msg_Plant plantMsg;
+  message Msg_Supervisor supMsg;
+}
+
+on message Msg_Plant       { plantMsg = this; }
+on message Msg_Supervisor  { supMsg   = this; }
+
+void CheckCruiseHoldsTargetSpeed()
+{
+  write("=== Check: Cruise holds target speed ===");
+
+  @sysvar::CruiseDemo::TargetSpeed    = 25;
+  @sysvar::CruiseDemo::CruiseSwitchIn = 1;
+  @sysvar::CruiseDemo::BrakePedalIn   = 0;
+  @sysvar::CruiseDemo::ClutchPedalIn  = 0;
+
+  testWaitForTimeout(8000);
+
+  if (plantMsg.VehicleSpeed.phys > 23 && plantMsg.VehicleSpeed.phys < 27)
+    write("PASS - Speed settled at %.2f m/s", plantMsg.VehicleSpeed.phys);
+  else
+    write("FAIL - Speed out of range: %.2f m/s", plantMsg.VehicleSpeed.phys);
+}
+
+void CheckBrakeDisengagesCruise()
+{
+  write("=== Check: Brake disengages cruise ===");
+
+  @sysvar::CruiseDemo::BrakePedalIn = 1;
+  testWaitForTimeout(500);
+
+  if (supMsg.CruiseEnable == 0)
+    write("PASS - CruiseEnable dropped to 0 as expected");
+  else
+    write("FAIL - CruiseEnable did not drop");
+
+  @sysvar::CruiseDemo::BrakePedalIn   = 0;
+  @sysvar::CruiseDemo::CruiseSwitchIn = 1;   // restore switch after test
+}
+
+void CheckClutchDisengagesCruise()
+{
+  write("=== Check: Clutch disengages cruise ===");
+
+  @sysvar::CruiseDemo::ClutchPedalIn = 1;
+  testWaitForTimeout(500);
+
+  if (supMsg.CruiseEnable == 0)
+    write("PASS - CruiseEnable dropped to 0 as expected");
+  else
+    write("FAIL - CruiseEnable did not drop");
+
+  @sysvar::CruiseDemo::ClutchPedalIn   = 0;
+  @sysvar::CruiseDemo::CruiseSwitchIn = 1;   // restore switch after test
+}
+
+testcase MainTest()
+{
+  CheckCruiseHoldsTargetSpeed();
+  CheckBrakeDisengagesCruise();
+  CheckClutchDisengagesCruise();
+}
