@@ -1,0 +1,108 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Panel Type="Vector.CANalyzer.Panels.PanelSerializer, Vector.CANalyzer.Panels.Serializer, Version=19.4.10.0, Culture=neutral, PublicKeyToken=null">
+  <Object Type="Vector.CANalyzer.Panels.Runtime.Panel, Vector.CANalyzer.Panels.Common, Version=18.0.150.0, Culture=neutral, PublicKeyToken=null" Name="Panel" ControlName="Panel1">
+    <Object Type="Vector.CANalyzer.Panels.Design.StaticTextControl, Vector.CANalyzer.Panels.CommonControls, Version=18.0.150.0, Culture=neutral, PublicKeyToken=null" Name="X63832b3ee2fdce4c22eb017e639cc46ceef6" ControlName="Static Text 6">
+      <Property Name="Name">X63832b3ee2fdce4c22eb017e639cc46ceef6</Property>
+      <Property Name="Size">119, 15</Property>
+      <Property Name="Location">285, 85</Property>
+      <Property Name="Text">Vehicle Current Speed</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.StaticTextControl, Vector.CANalyzer.Panels.CommonControls, Version=18.0.150.0, Culture=neutral, PublicKeyToken=null" Name="Xabeb1088ee778e4261ea70fe3fd67be67c00" ControlName="Static Text 5">
+      <Property Name="Name">Xabeb1088ee778e4261ea70fe3fd67be67c00</Property>
+      <Property Name="Size">68, 15</Property>
+      <Property Name="Location">151, 150</Property>
+      <Property Name="Text">Road Grade</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.StaticTextControl, Vector.CANalyzer.Panels.CommonControls, Version=18.0.150.0, Culture=neutral, PublicKeyToken=null" Name="X7a4c1a07e1f49e44adebfb6e6ed32a7321c8" ControlName="Static Text 4">
+      <Property Name="Name">X7a4c1a07e1f49e44adebfb6e6ed32a7321c8</Property>
+      <Property Name="Size">75, 27</Property>
+      <Property Name="Location">151, 61</Property>
+      <Property Name="Text">Target Speed
+</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.StaticTextControl, Vector.CANalyzer.Panels.CommonControls, Version=18.0.150.0, Culture=neutral, PublicKeyToken=null" Name="X69da9d1be0219e4eb5ea94be957b0146686f" ControlName="Static Text 3">
+      <Property Name="Name">X69da9d1be0219e4eb5ea94be957b0146686f</Property>
+      <Property Name="Size">37, 15</Property>
+      <Property Name="Location">42, 203</Property>
+      <Property Name="Text">Brake</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.StaticTextControl, Vector.CANalyzer.Panels.CommonControls, Version=18.0.150.0, Culture=neutral, PublicKeyToken=null" Name="X9169ea56e2a4ee4d28e8d80e8c97bace56e2" ControlName="Static Text 2">
+      <Property Name="Name">X9169ea56e2a4ee4d28e8d80e8c97bace56e2</Property>
+      <Property Name="Size">40, 15</Property>
+      <Property Name="Location">39, 129</Property>
+      <Property Name="Text">Clutch</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.StaticTextControl, Vector.CANalyzer.Panels.CommonControls, Version=18.0.150.0, Culture=neutral, PublicKeyToken=null" Name="Xd148b35ae21ebe4ddae9a2eea810c2cdc2ee" ControlName="Static Text 1">
+      <Property Name="Name">Xd148b35ae21ebe4ddae9a2eea810c2cdc2ee</Property>
+      <Property Name="Size">76, 15</Property>
+      <Property Name="Location">27, 58</Property>
+      <Property Name="Text">Cruise Switch</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=18.0.150.0, Culture=neutral, PublicKeyToken=null" Name="Xeef2557be165ce465bea4f1e58f36485f699" ControlName="Button 2">
+      <Property Name="Name">Xeef2557be165ce465bea4f1e58f36485f699</Property>
+      <Property Name="Size">75, 23</Property>
+      <Property Name="Location">27, 101</Property>
+      <Property Name="TabIndex">7</Property>
+      <Property Name="Text">Button</Property>
+      <Property Name="SymbolConfiguration">8;16;CruiseDemo;;;ClutchPedalIn;1;;;-1;;;Value;;;0</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.LCDControl, Vector.CANalyzer.Panels.CommonControls, Version=18.0.150.0, Culture=neutral, PublicKeyToken=null" Name="Xf614ddd6e82e0e4141e9cc6e3f821224dce1" ControlName="VehicleSpeed">
+      <Property Name="Name">Xf614ddd6e82e0e4141e9cc6e3f821224dce1</Property>
+      <Property Name="Size">164, 50</Property>
+      <Property Name="Location">275, 29</Property>
+      <Property Name="SymbolConfiguration">8;2;Cruise_Control;Vehicle_Plant;Msg_Plant;VehicleSpeed;1;CAN;;-1;;;Value;;;0</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.TrackBarControl, Vector.CANalyzer.Panels.CommonControls, Version=18.0.150.0, Culture=neutral, PublicKeyToken=null" Name="X7df985eee73e9e4f80eb721e77574d793684" ControlName="RoadGrad">
+      <Property Name="Name">X7df985eee73e9e4f80eb721e77574d793684</Property>
+      <Property Name="Size">106, 30</Property>
+      <Property Name="Location">136, 114</Property>
+      <Property Name="TabIndex">5</Property>
+      <Property Name="MaximumDouble">30</Property>
+      <Property Name="MinimumDouble">-30</Property>
+      <Property Name="SmallChangeDouble">0.6</Property>
+      <Property Name="LargeChangeDouble">3</Property>
+      <Property Name="TickFrequencyDouble">0.6</Property>
+      <Property Name="MaximumSize">100000, 30</Property>
+      <Property Name="Minimum">-30</Property>
+      <Property Name="Maximum">30</Property>
+      <Property Name="LargeChange">3</Property>
+      <Property Name="SymbolConfiguration">8;16;CruiseDemo;;;RoadGradeIn;2;;;-1;;;Value;;;0</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=18.0.150.0, Culture=neutral, PublicKeyToken=null" Name="X29be9ec1e1ebde46ebe8cfee9d27fccb05b0" ControlName="BrakePedal">
+      <Property Name="Name">X29be9ec1e1ebde46ebe8cfee9d27fccb05b0</Property>
+      <Property Name="Size">75, 23</Property>
+      <Property Name="Location">27, 174</Property>
+      <Property Name="TabIndex">3</Property>
+      <Property Name="Text">Button</Property>
+      <Property Name="SymbolConfiguration">8;16;CruiseDemo;;;BrakePedalIn;1;;;-1;;;Value;;;0</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.SwitchControl, Vector.CANalyzer.Panels.CommonControls, Version=18.0.150.0, Culture=neutral, PublicKeyToken=null" Name="Xc6729e21eb81de4140eb31ce7825a4422833" ControlName="CruiseSwitch">
+      <Property Name="Name">Xc6729e21eb81de4140eb31ce7825a4422833</Property>
+      <Property Name="Size">23, 30</Property>
+      <Property Name="Location">47, 22</Property>
+      <Property Name="SymbolConfiguration">8;16;CruiseDemo;;;CruiseSwitchIn;1;;;-1;;;Value;;;0</Property>
+      <Property Name="TabIndex">2</Property>
+      <Property Name="Epsilon">0</Property>
+      <Property Name="Increment">1</Property>
+      <Property Name="StartValue">0</Property>
+      <Property Name="SwitchValuesVTXml">&lt;Version&gt;2&lt;/Version&gt;&lt;Count&gt;2&lt;/Count&gt;&lt;RxValue&gt;0&lt;/RxValue&gt;&lt;LowerUpper&gt;Lower&lt;/LowerUpper&gt;&lt;TxValue&gt;0&lt;/TxValue&gt;&lt;RxValue&gt;1&lt;/RxValue&gt;&lt;LowerUpper&gt;Lower&lt;/LowerUpper&gt;&lt;TxValue&gt;1&lt;/TxValue&gt;</Property>
+      <Property Name="SwitchValuesVT">1;2;0/Lower/0;1/Lower/1</Property>
+      <Property Name="SwitchValues">1;2;0;1</Property>
+      <Property Name="SwitchValuesRx">1;2;0;1</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.TrackBarControl, Vector.CANalyzer.Panels.CommonControls, Version=18.0.150.0, Culture=neutral, PublicKeyToken=null" Name="X9ef74c36e9f0ee4170e8268ed12ac0a6e4b5" ControlName="Target Speed">
+      <Property Name="Name">X9ef74c36e9f0ee4170e8268ed12ac0a6e4b5</Property>
+      <Property Name="Size">106, 30</Property>
+      <Property Name="Location">136, 29</Property>
+      <Property Name="TabIndex">1</Property>
+      <Property Name="MaximumDouble">60</Property>
+      <Property Name="MaximumSize">100000, 30</Property>
+      <Property Name="Maximum">60</Property>
+      <Property Name="SymbolConfiguration">8;16;CruiseDemo;;;TargetSpeed;2;;;-1;;;Value;;;0</Property>
+    </Object>
+    <Property Name="Name">Panel</Property>
+    <Property Name="Size">797, 489</Property>
+    <Property Name="Location">0, 0</Property>
+    <Property Name="BackColor">White</Property>
+  </Object>
+</Panel>
