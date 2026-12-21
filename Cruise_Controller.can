@@ -1,0 +1,41 @@
+/*@!Encoding:1252*/
+variables
+{
+  msTimer CtrlTimer;
+  float targetSpeed;
+  float currentSpeed;
+  int enable;
+}
+
+on start
+{
+  setTimer(CtrlTimer, 50);
+}
+
+on message Msg_DriverInput { targetSpeed  = this.DesiredSpeed_ms.phys; }
+on message Msg_Plant       { currentSpeed = this.VehicleSpeed_ms_out.phys; }
+on message Msg_Supervisor  { enable       = this.CruiseEnable; }
+
+on timer CtrlTimer
+{
+  message Msg_Controller out;
+  float error;
+  float throttle;
+
+  if (enable == 1)
+  {
+    error = targetSpeed - currentSpeed;
+    throttle = error * 25;            // gain 300 -> 25
+
+    if (throttle >  100) throttle =  100;
+    if (throttle < -100) throttle = -100;   // negative allowed now
+  }
+  else
+  {
+    throttle = 0;
+  }
+
+  out.ThrottleCommand.phys = throttle;
+  output(out);
+  setTimer(CtrlTimer, 50);
+}

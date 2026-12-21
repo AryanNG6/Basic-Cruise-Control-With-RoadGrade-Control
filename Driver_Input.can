@@ -1,0 +1,56 @@
+/*@!Encoding:1252*/
+variables
+{
+  msTimer InputTimer;
+}
+
+on start
+{
+  setTimer(InputTimer, 100);
+}
+
+on timer InputTimer
+{
+  message Msg_DriverInput msg;
+  msg.DesiredSpeed_ms.phys = @sysvar::CruiseDemo::TargetSpeed;
+  msg.CruiseSwitch         = @sysvar::CruiseDemo::CruiseSwitchIn;
+  msg.BrakePedal           = @sysvar::CruiseDemo::BrakePedalIn;
+  msg.ClutchPedal          = @sysvar::CruiseDemo::ClutchPedalIn;
+  msg.RoadGrade_pct.phys   = @sysvar::CruiseDemo::RoadGradeIn;
+  output(msg);
+  setTimer(InputTimer, 100);
+}
+
+on sysvar CruiseDemo::TargetSpeed
+{
+  write("Target speed set to %.1f m/s", @this);
+}
+
+on sysvar CruiseDemo::CruiseSwitchIn
+{
+  if (@this == 1)
+    write("Cruise switch: ON");
+  else
+    write("Cruise switch: OFF");
+}
+
+on sysvar CruiseDemo::BrakePedalIn
+{
+  if (@this == 1)
+    write("Brake: PRESSED");
+  else
+    write("Brake: released");
+}
+
+on sysvar CruiseDemo::ClutchPedalIn
+{
+  if (@this == 1)
+    write("Clutch: PRESSED");
+  else
+    write("Clutch: released");
+}
+
+on sysvar CruiseDemo::RoadGradeIn
+{
+  write("Road grade set to %.1f %%", @this);
+}

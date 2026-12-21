@@ -1,0 +1,40 @@
+/*@!Encoding:1252*/
+variables
+{
+  msTimer SupTimer;
+  int state;   // 0 = Off, 2 = Active
+}
+
+on start
+{
+  state = 0;
+  setTimer(SupTimer, 50);
+}
+
+on message Msg_DriverInput
+{
+  // Brake or clutch physically flips the cruise switch OFF
+  if (this.BrakePedal == 1 || this.ClutchPedal == 1)
+  {
+    if (@sysvar::CruiseDemo::CruiseSwitchIn == 1)
+    {
+      @sysvar::CruiseDemo::CruiseSwitchIn = 0;
+      write("Supervisor: pedal pressed - cruise switch turned OFF");
+    }
+  }
+
+  // Cruise active only when switch is on and no pedals pressed
+  if (this.CruiseSwitch == 1 && this.BrakePedal == 0 && this.ClutchPedal == 0)
+    state = 2;
+  else
+    state = 0;
+}
+
+on timer SupTimer
+{
+  message Msg_Supervisor out;
+  out.SystemState  = state;
+  out.CruiseEnable = (state == 2) ? 1 : 0;
+  output(out);
+  setTimer(SupTimer, 50);
+}

@@ -1,0 +1,65 @@
+/*@!Encoding:1252*/
+variables
+{
+  msTimer PlantTimer;
+  float speed;
+  float mass          = 1500;
+  float dragCoeff     = 0.5;
+  float brakeForceMax = 8000;
+  float engineForce   = 0;
+  float grade         = 0;
+  int   brake         = 0;
+  int   clutch        = 0;
+}
+
+on start
+{
+  speed = 0;
+  setTimer(PlantTimer, 50);
+}
+
+on message Msg_Actuator { engineForce = this.EngineForce_N.phys; }
+
+on message Msg_DriverInput
+{
+  grade  = this.RoadGrade_pct.phys;
+  brake  = this.BrakePedal;
+  clutch = this.ClutchPedal;
+}
+
+on timer PlantTimer
+{
+  message Msg_Plant out;
+  float gravityForce;
+  float dragForce;
+  float brakeForce;
+  float driveForce;
+  float netForce;
+  float accel;
+  float dt = 0.05;
+
+  gravityForce = mass * 9.81 * (grade / 100);
+  dragForce    = dragCoeff * speed * speed;
+
+  // Clutch pressed = engine fully disconnected (no drive, no engine braking)
+  if (clutch == 1)
+    driveForce = 0;
+  else
+    driveForce = engineForce;      // can now be NEGATIVE = engine braking
+
+  if (brake == 1)
+    brakeForce = brakeForceMax;
+  else
+    brakeForce = 0;
+
+  netForce = driveForce - gravityForce - dragForce - brakeForce;
+  accel    = netForce / mass;
+  speed    = speed + (accel * dt);
+
+  if (speed < 0)  speed = 0;
+  if (speed > 60) speed = 60;
+
+  out.VehicleSpeed_ms_out.phys = speed;
+  output(out);
+  setTimer(PlantTimer, 50);
+}

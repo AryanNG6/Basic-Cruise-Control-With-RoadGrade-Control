@@ -1,0 +1,9 @@
+/*@!Encoding:1252*/
+on message Msg_Controller
+{
+  message Msg_Actuator out;
+  float force;
+  force = this.ThrottleCommand.phys * 50;
+  out.EngineForce_N.phys = force;
+  output(out);
+}
